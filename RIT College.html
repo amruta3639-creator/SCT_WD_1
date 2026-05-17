@@ -1,0 +1,536 @@
+# Modern RIT Islampur Landing Page (Single HTML File)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RIT Islampur College</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#f5f7fb;
+      color:#222;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      position:fixed;
+      top:0;
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 8%;
+      z-index:1000;
+      transition:0.4s ease;
+    }
+
+    nav.scrolled{
+      background:white;
+      box-shadow:0 5px 20px rgba(0,0,0,0.08);
+      padding:15px 8%;
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:700;
+      color:white;
+      transition:0.3s;
+    }
+
+    nav.scrolled .logo{
+      color:#0b2c63;
+    }
+
+    .nav-links{
+      display:flex;
+      list-style:none;
+      gap:35px;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:white;
+      font-size:16px;
+      font-weight:500;
+      transition:0.3s;
+      position:relative;
+    }
+
+    nav.scrolled .nav-links a{
+      color:#222;
+    }
+
+    .nav-links a::after{
+      content:'';
+      position:absolute;
+      width:0%;
+      height:3px;
+      background:#ffd700;
+      left:0;
+      bottom:-6px;
+      transition:0.3s;
+      border-radius:10px;
+    }
+
+    .nav-links a:hover::after{
+      width:100%;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+      url('clg.jpg');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:20px;
+      color:white;
+    }
+
+    .hero-content{
+      max-width:850px;
+      animation:fadeIn 1.2s ease;
+    }
+
+    .hero-content h1{
+      font-size:65px;
+      margin-bottom:20px;
+      line-height:1.2;
+    }
+
+    .hero-content p{
+      font-size:20px;
+      margin-bottom:35px;
+      color:#e5e5e5;
+      line-height:1.8;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:15px 35px;
+      background:#ffd700;
+      color:#111;
+      text-decoration:none;
+      border-radius:40px;
+      font-weight:600;
+      transition:0.4s ease;
+      box-shadow:0 10px 25px rgba(255,215,0,0.3);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+      background:white;
+    }
+
+    /* SECTION */
+
+    section{
+      padding:100px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:50px;
+    }
+
+    .section-title h2{
+      font-size:42px;
+      color:#0b2c63;
+      margin-bottom:10px;
+    }
+
+    .section-title p{
+      color:#666;
+      font-size:17px;
+    }
+
+    /* ABOUT */
+
+    .about-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:40px;
+      align-items:center;
+    }
+
+    .about-img img{
+      width:100%;
+      border-radius:25px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .about-text h3{
+      font-size:32px;
+      color:#0b2c63;
+      margin-bottom:20px;
+    }
+
+    .about-text p{
+      line-height:1.9;
+      color:#555;
+      font-size:17px;
+    }
+
+    /* COURSES */
+
+    .card-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+      margin-top:30px;
+    }
+
+    .card{
+      background:white;
+      border-radius:25px;
+      padding:35px 25px;
+      text-align:center;
+      transition:0.4s ease;
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .card:hover{
+      transform:translateY(-12px);
+      background:#0b2c63;
+      color:white;
+    }
+
+    .card h3{
+      margin:20px 0 15px;
+      font-size:24px;
+    }
+
+    .card p{
+      line-height:1.8;
+      font-size:15px;
+    }
+
+    .icon{
+      font-size:45px;
+    }
+
+    /* STATS */
+
+    .stats{
+      background:#0b2c63;
+      color:white;
+    }
+
+    .stats-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:30px;
+      text-align:center;
+    }
+
+    .stat-box h2{
+      font-size:45px;
+      margin-bottom:10px;
+      color:#ffd700;
+    }
+
+    .stat-box p{
+      font-size:18px;
+    }
+
+    /* CONTACT */
+
+    .contact{
+      background:white;
+    }
+
+    .contact-box{
+      max-width:800px;
+      margin:auto;
+      text-align:center;
+      background:#ffffff;
+      padding:50px;
+      border-radius:25px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .contact-box p{
+      margin:18px 0;
+      font-size:18px;
+      color:#444;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#081b3d;
+      color:white;
+      text-align:center;
+      padding:25px;
+      font-size:15px;
+    }
+
+    /* ANIMATION */
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px){
+
+      nav{
+        padding:18px 5%;
+      }
+
+      .nav-links{
+        gap:15px;
+      }
+
+      .nav-links a{
+        font-size:14px;
+      }
+
+      .hero-content h1{
+        font-size:42px;
+      }
+
+      .hero-content p{
+        font-size:17px;
+      }
+
+      .section-title h2{
+        font-size:32px;
+      }
+
+      .contact-box{
+        padding:35px 20px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav id="navbar">
+
+    <div class="logo">RIT Islampur</div>
+
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero" id="home">
+
+    <div class="hero-content">
+
+      <h1>Welcome to RIT </h1>
+
+      <p>
+        Building future engineers and innovators through excellence in education,
+        technology, creativity, and leadership.
+      </p>
+
+      <a href="#about" class="btn">Explore Campus</a>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <div class="section-title">
+      <h2>About Our College</h2>
+      <p>Excellence in Engineering & Technology Education</p>
+    </div>
+
+    <div class="about-container">
+
+      <div class="about-img">
+        <img src="clg.jpg" alt="College Campus">
+      </div>
+
+      <div class="about-text">
+
+        <h3>Rajarambapu Institute of Technology</h3>
+
+        <p>
+          RIT Islampur is one of Maharashtra's reputed engineering institutions,
+          known for academic excellence, modern infrastructure, skilled faculty,
+          and innovation-driven learning.
+          
+          The institute encourages students to grow in technical knowledge,
+          leadership, research, and creativity through practical learning and industry exposure.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- COURSES -->
+
+  <section id="courses">
+
+    <div class="section-title">
+      <h2>Popular Courses</h2>
+      <p>Explore our professional engineering programs</p>
+    </div>
+
+    <div class="card-container">
+
+      <div class="card">
+        <div class="icon">💻</div>
+        <h3>Computer Science</h3>
+        <p>
+          Learn programming, AI, cloud computing, web development, and modern software technologies.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">⚙️</div>
+        <h3>Mechanical Engineering</h3>
+        <p>
+          Explore robotics, manufacturing systems, thermal engineering, and industrial design.
+        </p>
+      </div>
+
+      <div class="card">
+  <div class="icon">🤖</div>
+
+  <h3>Robotics Department</h3>
+
+  <p>
+    The Robotics department focuses on automation, artificial intelligence,
+    embedded systems, machine learning, sensors, and smart robotic technologies
+    used in modern industries.
+  </p>
+</div>
+
+    </div>
+
+  </section>
+
+  <!-- STATS -->
+
+  <section class="stats">
+
+    <div class="stats-container">
+
+      <div class="stat-box">
+        <h2>5000+</h2>
+        <p>Students</p>
+      </div>
+
+      <div class="stat-box">
+        <h2>100+</h2>
+        <p>Faculty Members</p>
+      </div>
+
+      <div class="stat-box">
+        <h2>95%</h2>
+        <p>Placement Support</p>
+      </div>
+
+      <div class="stat-box">
+        <h2>25+</h2>
+        <p>Years of Excellence</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section class="contact" id="contact">
+
+    <div class="section-title">
+      <h2>Contact Us</h2>
+      <p>We would love to hear from you</p>
+    </div>
+
+    <div class="contact-box">
+
+      <p>📍 RIT Campus, Islampur, Maharashtra</p>
+
+      <p>📧 ritislampur@ritindia.edu</p>
+
+      <p>📞 +91 9876543210</p>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 RIT Islampur College | Designed by Amruta
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    window.addEventListener("scroll", function(){
+
+      const navbar = document.getElementById("navbar");
+
+      if(window.scrollY > 50){
+        navbar.classList.add("scrolled");
+      }
+      else{
+        navbar.classList.remove("scrolled");
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
+```
